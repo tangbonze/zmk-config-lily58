@@ -49,8 +49,8 @@
 ## 使用 Vial（ZMK-Vial）
 
 1. 分别刷入左右手固件（左手 = 主机，右手 = 从机）。
-2. 用 **USB** 连接**左手**（`Lily58 Vial`），打开 [Vial](https://vial.rocks/) 或 Vial 桌面客户端。 若需无线改键，配对蓝牙后可在支持 BLE 的 Vial 桌面版点击 **Connect Bluetooth**（已开启 `CONFIG_FT_VIAL_BLE=y`）。
-- **键盘名称：** `Lily58 Vial`（定义文件：`config/ft_vial/lily58/ft_vial_keyboard.h`，由 `vial-kb/vial-qmk` 生成）
+2. 用 **USB** 连接**左手**（`Lily58 by Keebnerd`），打开 [Vial](https://vial.rocks/) 或 Vial 桌面客户端。 若需无线改键，配对蓝牙后可在支持 BLE 的 Vial 桌面版点击 **Connect Bluetooth**（已开启 `CONFIG_FT_VIAL_BLE=y`）。
+- **键盘名称：** `Lily58 by Keebnerd`（蓝牙名：`Lily58`，USB 厂商名：`Keebnerd`；定义文件：`config/ft_vial/lily58/ft_vial_keyboard.h`）
 - **解锁组合键：** Vial 提示解锁时，同时按住左右最内侧两枚大拇指键（`SPACE` 与 `ENTER`）
 
 ### Vial 功能

@@ -49,8 +49,8 @@ Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**
 ## Using Vial (ZMK-Vial)
 
 1. Flash both halves (left = central, right = peripheral).
-2. Connect the **left half** (`Lily58 Vial`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app. For wireless editing, pair over Bluetooth and click **Connect Bluetooth** in a BLE-capable Vial desktop build (`CONFIG_FT_VIAL_BLE=y`).
-- **Keyboard name:** `Lily58 Vial` (definition: `config/ft_vial/lily58/ft_vial_keyboard.h`, generated from `vial-kb/vial-qmk`)
+2. Connect the **left half** (`Lily58 by Keebnerd`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app. For wireless editing, pair over Bluetooth and click **Connect Bluetooth** in a BLE-capable Vial desktop build (`CONFIG_FT_VIAL_BLE=y`).
+- **Keyboard name:** `Lily58 by Keebnerd` (BLE: `Lily58`, USB manufacturer: `Keebnerd`; definition: `config/ft_vial/lily58/ft_vial_keyboard.h`)
 - **Unlock combo:** Hold both inner thumb keys (`SPACE` and `ENTER`) when Vial asks to unlock
 
 ### Vial Features
