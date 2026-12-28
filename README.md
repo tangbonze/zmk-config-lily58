@@ -11,7 +11,7 @@ Unified ZMK firmware repository for the **Lily58** split keyboard, maintained ac
 | Branch | ZMK Base | Configurator | Connection | Key Features | Display / Variants |
 | --- | --- | --- | --- | --- | --- |
 | [`zmk-studio (default)`](https://github.com/tangbonze/zmk-config-lily58/tree/zmk-studio) | Official ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB (unlocked by default) | Stable official ZMK release, visual keymap & layer editing, minimal footprint | OLED + nice!view |
-| **`DYA`** (current) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos, BLE profile manager, OS detection & auto default layer, chatter diagnostics, watchdog, battery history, ZMK KeyTester (WebHID) | OLED + nice!view |
+| **`DYA`** (current) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos/tap dance, BLE profile manager, OS detection & auto default layer, chatter diagnostics, watchdog, ZMK KeyTester (WebHID) | OLED + nice!view |
 | [`zmk-vial`](https://github.com/tangbonze/zmk-config-lily58/tree/zmk-vial) | Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial desktop | USB + BLE (Vial desktop) | QMK/Vial-compatible keymap, 16 macros, 8 tap dances, 8 combos, 8 key overrides, matrix tester, QMK settings | OLED + nice!view |
 
 ## About Lily58
@@ -54,11 +54,11 @@ Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**
 
 ### DYA Extended Features
 - **Keymap Editor** with live key highlighting
-- **Runtime Macros & Combos** edited in browser without reflashing
+- **Runtime Macros, Combos & Tap Dance** edited in browser without reflashing
 - **BLE Connection Management** (rename, switch, unpair profiles)
 - **OS Detection & Automatic Default Layer**
 - **Device Settings** (idle/sleep timeouts synced to peripheral half)
-- **Diagnostics:** chatter detection, watchdog, battery history
+- **Diagnostics:** chatter detection, watchdog
 - **ZMK KeyTester (WebHID Physical Matrix):** connect left half via USB and open
   <https://tangbonze.github.io/zmk-keyboard-tester/?config=https://github.com/tangbonze/zmk-config-lily58>
 

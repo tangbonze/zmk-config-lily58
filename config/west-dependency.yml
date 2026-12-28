@@ -89,8 +89,6 @@ manifest:
     - name: zmk-feature-kscan-diagnostics
     # 看门狗
     - name: zmk-feature-watchdog
-    # 电池历史曲线
-    - name: zmk-module-battery-history
 
     # ZMK KeyTester 物理矩阵直读模块（WebHID Raw HID）
     # https://github.com/tangbonze/zmk-matrix-tester
