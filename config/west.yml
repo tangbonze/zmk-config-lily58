@@ -13,7 +13,7 @@ manifest:
       remote: zmk-vial
       revision: main
     - name: zmk-control-hid
-      remote: tangbonze
+      remote: zmk-vial
       revision: main
   self:
     path: config
