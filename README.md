@@ -49,7 +49,7 @@ Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**
 ## Using DYA Studio
 
 1. Flash both halves (left = central, right = peripheral) and open <https://studio.dya.cormoran.works/> in Chrome/Edge (or Android Chrome / iOS Bluefy).
-2. Connect to the **left half** (`Lily58 DYA`) via **USB (Web Serial)** or **Bluetooth (Web Bluetooth)**.
+2. Connect to the **left half** (`Lily58 by Keebnerd`) via **USB (Web Serial)** or **Bluetooth (Web Bluetooth)**.
 3. `CONFIG_ZMK_STUDIO_LOCKING=n` keeps Studio **unlocked by default**.
 
 ### DYA Extended Features
