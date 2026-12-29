@@ -4,17 +4,19 @@
 
 > **Current branch:** **`zmk-studio`** (default branch) — Official ZMK `v0.3.0` + unlocked ZMK Studio
 
-Unified ZMK firmware repository for the **Lily58** split keyboard, maintained across three branches: **`zmk-studio`** (default), **`DYA`**, and **`zmk-vial`**.
+Unified ZMK firmware repository for the **Lily58 Pro** split keyboard, maintained across three branches: **`zmk-studio`** (default), **`DYA`**, and **`zmk-vial`**.
+
+> **Common across all branches:** **BLE-preferred output** by default via [`tangbonze/zmk-ble-priority`](https://github.com/tangbonze/zmk-ble-priority) (automatic USB fallback whenever BLE is disconnected; `&out OUT_TOG` switches at runtime), plus **USB Raw HID (`0xFF69`)** via [`tangbonze/zmk-control-hid`](https://github.com/tangbonze/zmk-control-hid) for automatic detection, version checking, and one-click DFU in **[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)**.
 
 ## Firmware Branches & Comparison
 
-| Branch | ZMK Base | Configurator | Connection | Key Features | Display / Variants |
+| Branch | ZMK Base | Configurator | Connection | Key Features | Variants |
 | --- | --- | --- | --- | --- | --- |
 | **`zmk-studio (default)`** (current) | Official ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB (unlocked by default) | Stable official ZMK release, visual keymap & layer editing, minimal footprint | OLED + nice!view |
-| [`DYA`](https://github.com/tangbonze/zmk-config-lily58/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos, BLE profile manager, OS detection & auto default layer, chatter diagnostics, watchdog, battery history, ZMK KeyTester (WebHID) | OLED + nice!view |
+| [`DYA`](https://github.com/tangbonze/zmk-config-lily58/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos/tap dance, BLE profile manager, OS detection & auto default layer, chatter diagnostics, watchdog, battery history, ZMK KeyTester (WebHID) | OLED + nice!view |
 | [`zmk-vial`](https://github.com/tangbonze/zmk-config-lily58/tree/zmk-vial) | Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial desktop | USB + BLE (Vial desktop) | QMK/Vial-compatible keymap, 16 macros, 8 tap dances, 8 combos, 8 key overrides, matrix tester, QMK settings | OLED + nice!view |
 
-## About Lily58
+## About Lily58 Pro
 
 [Lily58](https://github.com/kata0510/Lily58) is an open-source 58-key split ergonomic keyboard designed by kata0510, featuring a full number row and 5 thumb/inner keys per half.
 
@@ -26,10 +28,11 @@ The `3dmodel/` and `refers/` directories retain case 3D models (`.3mf`) and hard
 | Layout | 58 keys (6×4 + 5 thumb/inner keys per half) |
 | Display | Onboard 0.91" SSD1306 OLED (128×32) **or** nice!view adapter |
 | Split Role | **Left = Central** (USB/BLE/configurator), **Right = Peripheral** |
+| USB / BLE Name | Product: **`Lily58 by Keebnerd`** · Manufacturer: **`Keebnerd`** · BLE: **`Lily58`** |
 
 ## Firmware Variants (`zmk-studio`)
 
-Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**:
+Download from **[GitHub Releases (`zmk-studio-v1.1.4`)](https://github.com/tangbonze/zmk-config-lily58/releases/tag/zmk-studio-v1.1.4)**, **[KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/)**, or **GitHub Actions → latest run → Artifacts → `zmk-firmware`**:
 
 | Artifact | Half | Description |
 | --- | --- | --- |
@@ -41,10 +44,10 @@ Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**
 
 ### Flashing Steps
 1. Connect one half over USB and double-tap the Reset button to enter UF2 bootloader mode.
-2. Drag the matching `.uf2` file onto the mounted USB drive (left → central, right → peripheral).
-3. If the halves fail to pair after switching firmware branches, flash `settings_reset` on both halves first, then re-flash the normal firmware.
+2. Drag the matching `.uf2` file onto the mounted USB drive (left = central, right = peripheral).
+3. If the halves fail to pair after switching firmware branches, flash `settings_reset.uf2` on both halves first, then re-flash the normal firmware.
 
-> ⚠️ Always flash the **left** file to the left half (central) and the **right** file to the right half (peripheral). Swapping halves leaves the keyboard unresponsive.
+> ⚠️ Always flash each half's matching file (left = central, right = peripheral). Swapping central/peripheral firmware leaves the keyboard unresponsive.
 
 ## Using ZMK Studio
 
@@ -84,7 +87,7 @@ Keymap ported from `kata0510/qmk_firmware` (`add_lily58_rev2`, `keyboards/lily58
 
 ## Firmware Build
 
-Prebuilt `.uf2` files are available under **Actions → latest `zmk-studio` run → Artifacts → `zmk-firmware`**.
+Prebuilt `.uf2` files are available under [GitHub Releases (`zmk-studio-v1.1.4`)](https://github.com/tangbonze/zmk-config-lily58/releases/tag/zmk-studio-v1.1.4), [KeebNERD Hub](https://tangbonze.github.io/keebnerd-hub/), or **Actions → latest `zmk-studio` run → Artifacts → `zmk-firmware`**.
 
 To build locally with ZMK `v0.3.0`:
 ```bash
@@ -97,6 +100,8 @@ west zephyr-export
 ## Dependencies
 
 - [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk) (`v0.3.0`)
+- [tangbonze/zmk-control-hid](https://github.com/tangbonze/zmk-control-hid) (`0xFF69` USB Raw HID)
+- [tangbonze/zmk-ble-priority](https://github.com/tangbonze/zmk-ble-priority) (BLE-preferred output)
 
 ## License
 
