@@ -101,3 +101,4 @@ manifest:
 
   self:
     path: config
+# zmk-control-hid-sync: c351e14
